@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll Reveal Parallax</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      background: white;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+    }
+
+    /* Base hidden state */
+    .reveal {
+      opacity: 0;
+      transform: translateY(100px); /* Default from bottom */
+      transition: all 0.8s ease-out;
+    }
+
+    /* Side directions */
+    .reveal.from-left {
+      transform: translateX(-100px);
+    }
+
+    .reveal.from-right {
+      transform: translateX(100px);
+    }
+
+    /* Active state - fully visible */
+    .reveal.active {
+      opacity: 1;
+      transform: translate(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">Top Section</div>
+
+  <div class="section reveal from-bottom">Reveals from Bottom</div>
+  <div class="section reveal from-left">Reveals from Left</div>
+  <div class="section reveal from-right">Reveals from Right</div>
+
+  <div class="section">Bottom Section</div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    reveals.forEach(reveal => observer.observe(reveal));
+  </script>
+
+</body>
+</html>
